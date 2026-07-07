@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethan Shaw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas: #efe9d6;
+    --canvas-2: #e8e0c8;
+    --ink: #23281f;
+    --ink-soft: #4a4e40;
+    --rule: #c2b790;
+    --rust: #a83a1d;
+    --wheat: #93731f;
+    --denim: #2f4a63;
+    --paper: #f7f3e6;
+    --max: 780px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* background wash texture via layered gradients */
+  body{
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(168,58,29,0.05), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(47,74,99,0.06), transparent 40%);
+  }
+
+  a{color:var(--denim); text-decoration:none; border-bottom:1px solid rgba(47,74,99,0.35);}
+  a:hover{border-bottom-color:var(--denim);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--rust); outline-offset:3px;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--wheat);
+  }
+
+  h1,h2,h3{
+    font-family:'Zilla Slab', serif;
+    font-weight:700;
+    margin:0;
+    color:var(--ink);
+  }
+
+  hr.rule{
+    border:none;
+    border-top:1px solid var(--rule);
+    margin:0;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:72px 0 48px;
+    position:relative;
+  }
+  .hero-top{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    margin-bottom:34px;
+  }
+
+  .brand{
+    flex:none;
+    width:78px; height:78px;
+    border-radius:50%;
+    border:2.5px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:var(--paper);
+  }
+  .brand::before, .brand::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+  }
+  .brand-inner{
+    font-family:'Zilla Slab', serif;
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:-1px;
+    color:var(--ink);
+    transform:translateY(-1px);
+  }
+  .brand-ring{
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    border:1px solid var(--rule);
+  }
+
+  h1.name{
+    font-size:clamp(38px, 6vw, 56px);
+    letter-spacing:-0.5px;
+    line-height:1;
+  }
+  .tagline{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    letter-spacing:.02em;
+  }
+
+  .hero-bio{
+    font-size:19px;
+    line-height:1.65;
+    color:var(--ink);
+    max-width:64ch;
+  }
+  .hero-bio .drop{
+    font-family:'Zilla Slab', serif;
+    font-weight:700;
+    font-size:3.2em;
+    float:left;
+    line-height:0.78;
+    padding-right:9px;
+    padding-top:4px;
+    color:var(--rust);
+  }
+
+  .contact-row{
+    margin-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .contact-row a{border-bottom:1px solid rgba(47,74,99,0.35); color:var(--denim);}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:46px 0;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:26px;
+  }
+  .section-head h2{font-size:22px; letter-spacing:.02em;}
+  .section-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--rule);
+  }
+
+  /* ---------- LEDGER ENTRIES ---------- */
+  .entry{
+    padding:20px 0;
+    border-top:1px solid var(--rule);
+  }
+  .entry:last-child{border-bottom:1px solid var(--rule);}
+
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .entry-role{
+    font-family:'Zilla Slab', serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .entry-org{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-top:2px;
+  }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--wheat);
+    white-space:nowrap;
+    padding-top:3px;
+  }
+  .entry ul{
+    margin:12px 0 0;
+    padding-left:18px;
+  }
+  .entry li{
+    margin:5px 0;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .entry li::marker{color:var(--rust);}
+
+  /* ---------- EDUCATION CARDS ---------- */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:640px){ .edu-grid{grid-template-columns:1fr;} }
+
+  .edu-card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    padding:20px 22px;
+  }
+  .edu-card h3{font-size:17px;}
+  .edu-card .school{
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-top:2px;
+  }
+  .edu-meta{
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--denim);
+  }
+
+  .badge-row{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    border:1px solid var(--wheat);
+    color:var(--wheat);
+    padding:3px 9px;
+    border-radius:100px;
+    letter-spacing:.03em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 70px;
+    text-align:center;
+  }
+  footer h2{
+    font-size:clamp(26px, 4vw, 34px);
+    margin-bottom:14px;
+  }
+  footer p{color:var(--ink-soft); max-width:46ch; margin:0 auto 26px;}
+
+  .cta{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    padding:14px 30px;
+    border-bottom:none;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .cta:hover{background:var(--rust); transform:translateY(-1px);}
+
+  .foot-meta{
+    margin-top:38px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--rule);
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-ring"></div>
+        <div class="brand-inner">ES</div>
+      </div>
+      <div>
+        <h1 class="name">Ethan Shaw</h1>
+        <div class="tagline">Ag finance &amp; customer relationships — Corvallis, OR</div>
+      </div>
+    </div>
+
+    <p class="hero-bio">
+      <span class="drop">R</span>aised on work that doesn't stop for weather — wildfire lines, ranch mornings, a landscaping business built from scratch in high school. Now studying agriculture business at Oregon State and learning the finance side at AgWest Farm Credit, with a growing track record of managing budgets, teams, and the relationships that keep an organization moving.
+    </p>
+
+    <div class="contact-row">
+      <a href="mailto:3sanshaw@gmail.com">3sanshaw@gmail.com</a>
+      <span>707&#8209;621&#8209;0989</span>
+      <span>Corvallis, OR</span>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <section id="experience">
+    <div class="section-head reveal">
+      <h2>Experience</h2>
+      <span class="section-count">06 roles</span>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Lending Intern</div>
+          <div class="entry-org">AgWest Farm Credit — Redmond Branch</div>
+        </div>
+        <div class="entry-date">JUN 2026 — PRESENT</div>
+      </div>
+      <ul>
+        <li>Built relationships with agricultural customers, guiding them through transactions, investment accounts, and loan origination.</li>
+        <li>Work daily across Salesforce, Microsoft Office, and Complete Bank Data to keep operations moving efficiently.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Ranch Hand</div>
+          <div class="entry-org">OSU Soap Creek Ranch — Dept. of Animal &amp; Rangeland Science</div>
+        </div>
+        <div class="entry-date">NOV 2024 — PRESENT</div>
+      </div>
+      <ul>
+        <li>Support daily operations — livestock care and land management — at an active university research and teaching facility.</li>
+        <li>Operate heavy equipment: tractor, skid steer, excavator.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Firefighter I (Seasonal)</div>
+          <div class="entry-org">CAL FIRE — California Dept. of Forestry &amp; Fire Protection</div>
+        </div>
+        <div class="entry-date">JUN 2023 — SEP 2025</div>
+      </div>
+      <ul>
+        <li>Completed three seasons as first responder to wildfires, structure fires, and medical emergencies.</li>
+        <li>Moved from engine crew to a 20-person hand crew, sharpening teamwork and composure under sustained pressure across 24-hour shifts and multi-week assignments.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Brand Ambassador</div>
+          <div class="entry-org">Hyer Boot Company</div>
+        </div>
+        <div class="entry-date">OCT 2025 — PRESENT</div>
+      </div>
+      <ul>
+        <li>Market and communicate to a wide audience through social platforms, promoting an up-and-coming company.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Communications Intern</div>
+          <div class="entry-org">Oregon Farm Bureau — Salem, OR</div>
+        </div>
+        <div class="entry-date">OCT 2024 — FEB 2025</div>
+      </div>
+      <ul>
+        <li>Supported communications for Oregon's largest farm and ranch advocacy organization.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Owner &amp; Operator</div>
+          <div class="entry-org">Self-Employed Landscaping Business</div>
+        </div>
+        <div class="entry-date">JUN 2019 — JUN 2023</div>
+      </div>
+      <ul>
+        <li>Grew and managed an independent landscaping business serving 11 paid clients throughout high school, financing college savings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="leadership">
+    <div class="section-head reveal">
+      <h2>Leadership &amp; Community</h2>
+      <span class="section-count">04 roles</span>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Noble Ruler (President)</div>
+          <div class="entry-org">Alpha Gamma Rho Fraternity, Oregon State University</div>
+        </div>
+        <div class="entry-date">2024 — PRESENT</div>
+      </div>
+      <ul>
+        <li>Lead chapter operations and team management, including a $200,000 annual budget tracked in QuickBooks and an 11-member executive team.</li>
+        <li>Established an educational excellence fund and drive chapter growth through strategic planning and officer development.</li>
+        <li>Built lasting alumni relationships that now support member professional development.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Region 4 Representative</div>
+          <div class="entry-org">Collegiate Advisory Council, Alpha Gamma Rho National Fraternity</div>
+        </div>
+        <div class="entry-date">2024 — PRESENT</div>
+      </div>
+      <ul>
+        <li>Serve on an eight-member national council bridging collegiate members, the home office, and the National Board of Directors.</li>
+        <li>Developed a national mentorship initiative connecting alumni with undergraduate members.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">VP of Community Service &amp; Philanthropy</div>
+          <div class="entry-org">Oregon State Interfraternity Council (IFC)</div>
+        </div>
+        <div class="entry-date">2025 — 2026</div>
+      </div>
+      <ul>
+        <li>Founded the B+ Committee and organized the inaugural B+ Turkey Bowl, raising ~$9,000 for the Andrew McDonough B+ Foundation.</li>
+        <li>Coordinated service programming across all 21 IFC fraternities and built cross-council collaboration with CGC, MGC, and NPHC.</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-head">
+        <div>
+          <div class="entry-role">Committee Chairman</div>
+          <div class="entry-org">Andrew McDonough B+ Foundation, Oregon State Chapter</div>
+        </div>
+        <div class="entry-date">2025 — 2026</div>
+      </div>
+      <ul>
+        <li>Founded and chaired OSU's first organized chapter-level effort supporting the nation's largest pediatric-cancer donor organization.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="education">
+    <div class="section-head reveal">
+      <h2>Education</h2>
+      <span class="section-count">02</span>
+    </div>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <h3>B.S. Agriculture &amp; Food Business Management</h3>
+        <div class="school">Oregon State University — Minor: Spanish</div>
+        <div class="edu-meta">GPA 3.77 · Sept 2023 – June 2027</div>
+        <div class="badge-row">
+          <span class="badge">Dean's List, Ag Sciences</span>
+          <span class="badge">Gamma Sigma Alpha</span>
+          <span class="badge">Order of Omega</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <h3>High School Diploma</h3>
+        <div class="school">Lassen High School — Susanville, CA</div>
+        <div class="edu-meta">GPA 4.33 · Aug 2019 – June 2023</div>
+        <div class="badge-row">
+          <span class="badge">FFA American Degree</span>
+          <span class="badge">CA FFA Forestry Champion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2 class="reveal">Let's talk.</h2>
+    <p class="reveal">Open to customer success, account management, and relationship-driven roles across agriculture, finance, and the industries that depend on both.</p>
+    <a class="cta reveal" href="mailto:3sanshaw@gmail.com">Email 3sanshaw@gmail.com</a>
+    <div class="foot-meta">ETHAN SHAW · CORVALLIS, OR · UPDATED 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.1});
+    els.forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
